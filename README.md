@@ -37,6 +37,8 @@ Set `BlurScreenSupportURL` in `Resources/Info.plist` to an HTTPS address to show
 
 If you try BlurScreen, tell me what you use it for or what would make it easier to use. [Open an issue](https://github.com/j-qayyum/blurscreen/issues)
 
+If you’d like to support development, visit [my Ko-fi page](https://ko-fi.com/jehanzebqayyum).
+
 ## License
 
 BlurScreen is available under the [MIT License](LICENSE).
