@@ -1,8 +1,8 @@
-# Blur Patch
+# BlurScreen
 
-Blur Patch is a macOS 13+ menu bar utility for placing movable blur overlays anywhere on your desktop.
+BlurScreen is an open-source macOS 13+ menu bar utility by Jehanzeb Qayyum for placing movable blur overlays anywhere on your desktop.
 
-[Download Blur Patch](https://github.com/j-qayyum/blur-patch/releases/latest) for Apple silicon or Intel. Unzip the download and move the app to Applications. The build is ad hoc-signed, so macOS may block it because it lacks Apple notarization.
+[Download BlurScreen](https://github.com/j-qayyum/blurscreen/releases/latest) for Apple silicon or Intel. Unzip the download and move the app to your personal Applications folder (`~/Applications`). The build is ad hoc-signed, so macOS may block it because it lacks Apple notarization.
 
 - Press **⌃⌥⇧B** or choose **New Blur Box** from the menu bar. Each press adds a blur box on the display under the pointer.
 - Drag anywhere inside a blur box to move it. Drag the lower-right grip to resize it. Click **×** to remove it.
@@ -18,17 +18,17 @@ The included build script requires macOS and Apple Command Line Tools. It create
 
 ```sh
 ./Scripts/build-local.sh
-open ".build/Blur Patch.app"
+open ".build/BlurScreen.app"
 ```
 
 The menu bar icon is a viewfinder. Reopening the running app opens Settings.
 
-Set `BlurPatchSupportURL` in `Resources/Info.plist` to an HTTPS address to show **Support Me…** in the menu bar menu.
+Set `BlurScreenSupportURL` in `Resources/Info.plist` to an HTTPS address to show **Support Me…** in the menu bar menu.
 
 ## Feedback
 
-If you try Blur Patch, tell me what you use it for or what would make it easier to use. [Open an issue](https://github.com/j-qayyum/blur-patch/issues)
+If you try BlurScreen, tell me what you use it for or what would make it easier to use. [Open an issue](https://github.com/j-qayyum/blurscreen/issues)
 
 ## License
 
-Blur Patch is available under the [MIT License](LICENSE).
+BlurScreen is available under the [MIT License](LICENSE).
