@@ -1,0 +1,167 @@
+import SwiftUI
+
+final class Settings: ObservableObject {
+    static let maximum = 10
+    static let transparencyRange = 0.0...75.0
+    private static let defaultTint = NSColor(srgbRed: 0.10, green: 0.37, blue: 0.82, alpha: 1)
+
+    @Published private(set) var limit: Int
+    @Published private(set) var transparency: Double
+    @Published private(set) var tint: NSColor
+    @Published private(set) var shortcut: Shortcut
+    @Published var recording = false
+    @Published var shortcutMessage = ""
+    private let defaults = UserDefaults.standard
+
+    init() {
+        let savedLimit = defaults.object(forKey: "patchLimit") as? Int ?? Self.maximum
+        limit = min(max(savedLimit, 1), Self.maximum)
+        let savedTransparency = defaults.object(forKey: "patchTransparency") as? Double ?? Self.transparencyRange.lowerBound
+        transparency = Self.clampTransparency(savedTransparency)
+        if let channels = defaults.array(forKey: "patchTint") as? [Double],
+           channels.count == 3, channels.allSatisfy({ (0...1).contains($0) }) {
+            tint = NSColor(srgbRed: channels[0], green: channels[1], blue: channels[2], alpha: 1)
+        } else {
+            tint = Self.defaultTint
+        }
+        shortcut = defaults.data(forKey: "newPatchShortcut").flatMap {
+            try? PropertyListDecoder().decode(Shortcut.self, from: $0)
+        } ?? .standard
+    }
+
+    func saveLimit(_ value: Int) {
+        limit = value
+        defaults.set(value, forKey: "patchLimit")
+    }
+
+    func saveTransparency(_ value: Double) {
+        transparency = Self.clampTransparency(value)
+        defaults.set(transparency, forKey: "patchTransparency")
+    }
+
+    private static func clampTransparency(_ value: Double) -> Double {
+        min(max(value, transparencyRange.lowerBound), transparencyRange.upperBound)
+    }
+
+    func saveTint(_ value: NSColor) {
+        guard let rgb = value.usingColorSpace(.sRGB) else { return }
+        let channels = [rgb.redComponent, rgb.greenComponent, rgb.blueComponent].map { Double(min(max($0, 0), 1)) }
+        tint = NSColor(srgbRed: channels[0], green: channels[1], blue: channels[2], alpha: 1)
+        defaults.set(channels, forKey: "patchTint")
+    }
+
+    func saveShortcut(_ value: Shortcut) {
+        shortcut = value
+        if let data = try? PropertyListEncoder().encode(value) {
+            defaults.set(data, forKey: "newPatchShortcut")
+        }
+    }
+}
+
+struct SettingsView: View {
+    @ObservedObject var settings: Settings
+    let setLimit: (Int) -> Void
+    let setTransparency: (Double) -> Void
+    let setTint: (NSColor) -> Void
+    let toggleRecording: () -> Void
+    let restoreShortcut: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 19) {
+            HStack(alignment: .center, spacing: 13) {
+                Image(systemName: "viewfinder")
+                    .font(.system(size: 25, weight: .medium))
+                    .frame(width: 46, height: 46)
+                    .foregroundStyle(.white)
+                    .background(
+                        LinearGradient(colors: [.teal, .blue], startPoint: .topLeading, endPoint: .bottomTrailing),
+                        in: RoundedRectangle(cornerRadius: 12)
+                    )
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Blur Patch").font(.title2.weight(.semibold))
+                    Text("Screen overlays").foregroundStyle(.secondary)
+                }
+            }
+
+            Divider()
+
+            VStack(alignment: .leading, spacing: 7) {
+                HStack {
+                    Text("New blur box shortcut").fontWeight(.medium)
+                    Spacer()
+                    Button(settings.recording ? "Cancel" : settings.shortcut.displayName, action: toggleRecording)
+                        .font(.system(.body, design: .monospaced))
+                        .frame(minWidth: 105, alignment: .trailing)
+                        .accessibilityLabel(settings.recording
+                                            ? "Cancel recording"
+                                            : "Change shortcut. Current shortcut: \(settings.shortcut.displayName)")
+                    Button("Reset", action: restoreShortcut)
+                        .disabled(settings.shortcut == .standard && settings.shortcutMessage.isEmpty)
+                }
+                Text(settings.recording || !settings.shortcutMessage.isEmpty
+                     ? settings.shortcutMessage
+                     : "Works while you’re using other apps.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .frame(minHeight: 32, alignment: .topLeading)
+            }
+
+            Divider()
+
+            VStack(alignment: .leading, spacing: 7) {
+                Stepper(
+                    value: Binding(get: { settings.limit }, set: setLimit),
+                    in: 1...Settings.maximum
+                ) {
+                    HStack {
+                        Text("Maximum blur boxes").fontWeight(.medium)
+                        Spacer()
+                        Text(settings.limit, format: .number).monospacedDigit()
+                    }
+                    .padding(.trailing, 7)
+                }
+                .accessibilityLabel("Maximum blur boxes")
+                .accessibilityValue("\(settings.limit)")
+                Text("Lowering the limit closes the newest blur boxes first.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+
+            Divider()
+
+            VStack(alignment: .leading, spacing: 12) {
+                ColorPicker(
+                    "Blur box color",
+                    selection: Binding(get: { Color(nsColor: settings.tint) }, set: { setTint(NSColor($0)) }),
+                    supportsOpacity: false
+                )
+                .fontWeight(.medium)
+
+                HStack {
+                    Slider(
+                        value: Binding(get: { settings.transparency }, set: setTransparency),
+                        in: Settings.transparencyRange,
+                        step: 5
+                    ) {
+                        Text("Transparency").fontWeight(.medium)
+                    }
+                    .accessibilityValue(Text(settings.transparency / 100, format: .percent))
+                    Text(settings.transparency / 100, format: .percent)
+                        .monospacedDigit()
+                        .frame(minWidth: 36, alignment: .trailing)
+                        .accessibilityHidden(true)
+                }
+            }
+
+            Divider()
+
+            Label("Drag the blur box to move it. Pull the lower-right grip to resize it.", systemImage: "cursorarrow")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(24)
+        .frame(width: 448)
+    }
+}
