@@ -2,6 +2,8 @@
 
 BlurScreen is an open-source macOS 13+ menu bar utility by Jehanzeb Qayyum for placing movable blur overlays anywhere on your desktop.
 
+Before sharing your full screen in a meeting, place a solid blur box over customer names, account numbers, or chat previews you want to keep private. Check the meeting app’s share preview before presenting. Sharing an individual app window can omit desktop overlays.
+
 [Download BlurScreen](https://github.com/j-qayyum/blurscreen/releases/latest) for Apple silicon or Intel. Unzip the download and move the app to your personal Applications folder (`~/Applications`). The build is ad hoc-signed, so macOS may block it because it lacks Apple notarization.
 
 - Press **⌃⌥⇧B** or choose **New Blur Box** from the menu bar. Each press adds a blur box on the display under the pointer.
@@ -10,7 +12,13 @@ BlurScreen is an open-source macOS 13+ menu bar utility by Jehanzeb Qayyum for p
 - Open **Settings** to record a shortcut or set the maximum from 1 to 10. The default is 10. Lowering the limit closes the newest boxes first.
 - Use **Blur box color** and **Transparency** in Settings to change the look of open and new boxes. The default is a solid blue box at 0% transparency. Transparency ranges from 0% to 75%.
 
-Each blur box uses an AppKit visual effect composited by macOS. The app registers a single global shortcut and needs no screen capture, Accessibility permission, network access, or background polling. Sharing an individual app window can omit the blur boxes.
+## Screenshots
+
+<img src="docs/images/meeting-example.png" width="720" alt="A solid BlurScreen box hides the account number in a fictional quarterly review.">
+
+<img src="docs/images/settings.png" width="448" alt="BlurScreen settings for the shortcut, maximum blur boxes, color, and transparency.">
+
+Each translucent blur box uses an AppKit visual effect composited by macOS. The app registers a single global shortcut and needs no screen capture, Accessibility permission, network access, or background polling.
 
 ## Run locally
 
