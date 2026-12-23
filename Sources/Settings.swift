@@ -79,7 +79,7 @@ struct SettingsView: View {
                     )
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("BlurScreen").font(.title2.weight(.semibold))
+                    Text("ScreenTuck").font(.title2.weight(.semibold))
                     Text("Screen overlays").foregroundStyle(.secondary)
                 }
             }

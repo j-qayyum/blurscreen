@@ -43,9 +43,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func makeMenu() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "viewfinder", accessibilityDescription: "BlurScreen")
-        statusItem.button?.setAccessibilityLabel("BlurScreen")
-        statusItem.button?.toolTip = "BlurScreen"
+        statusItem.button?.image = NSImage(systemSymbolName: "viewfinder", accessibilityDescription: "ScreenTuck")
+        statusItem.button?.setAccessibilityLabel("ScreenTuck")
+        statusItem.button?.toolTip = "ScreenTuck"
 
         let menu = NSMenu()
         countItem = menu.addItem(withTitle: "", action: nil, keyEquivalent: "")
@@ -56,14 +56,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         clearItem.target = self
         menu.addItem(.separator())
         menu.addItem(withTitle: "Settings…", action: #selector(showSettings), keyEquivalent: ",").target = self
-        if let value = Bundle.main.object(forInfoDictionaryKey: "BlurScreenSupportURL") as? String,
+        if let value = Bundle.main.object(forInfoDictionaryKey: "ScreenTuckSupportURL") as? String,
            let url = URL(string: value), url.scheme?.lowercased() == "https",
            url.host?.isEmpty == false {
             let supportItem = menu.addItem(withTitle: "Support Me…", action: #selector(openSupportPage(_:)), keyEquivalent: "")
             supportItem.target = self
             supportItem.representedObject = url
         }
-        menu.addItem(withTitle: "Quit BlurScreen", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit ScreenTuck", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             .target = NSApp
         menu.autoenablesItems = false
         statusItem.menu = menu
@@ -141,7 +141,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 restoreShortcut: { [weak self] in self?.applyShortcut(.standard) }
             )
             let window = NSWindow(contentViewController: NSHostingController(rootView: view))
-            window.title = "BlurScreen Settings"
+            window.title = "ScreenTuck Settings"
             window.styleMask = [.titled, .closable]
             window.level = .floating
             window.isReleasedWhenClosed = false
