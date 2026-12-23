@@ -2,7 +2,7 @@
 
 Show a customer’s order status without showing their address. ScreenTuck is a free, open-source Mac menu bar app that lets you cover parts of your desktop before a meeting, demo or recording.
 
-[Download ScreenTuck 1.0.4 for Mac](https://github.com/j-qayyum/screentuck/releases/download/v1.0.4/ScreenTuck-1.0.4-macOS.zip) · [Watch the 25-second walkthrough](https://j-qayyum.github.io/screentuck/#demo) · [Support me on Ko-fi](https://ko-fi.com/jehanzebqayyum)
+[Download ScreenTuck 1.0.5 for Mac](https://github.com/j-qayyum/screentuck/releases/download/v1.0.5/ScreenTuck-1.0.5-macOS.zip) · [Watch the 25-second walkthrough](https://j-qayyum.github.io/screentuck/#demo) · [Support me on Ko-fi](https://ko-fi.com/jehanzebqayyum)
 
 <img src="docs/images/meeting-example.png" width="720" alt="A solid grey box covers a fictional account number while the reporting period, customer and status remain visible.">
 
@@ -19,9 +19,17 @@ If a sanitized copy or a demo account will work, use it first. ScreenTuck is use
 
 ## Install or upgrade
 
+Version 1.0.5 is a **487 KB** download. At 100% opacity, ScreenTuck skips the blur effect entirely. It creates the effect only for translucent boxes.
+
+[Privacy policy](PRIVACY.md) · [Verify a download](SECURITY.md#check-a-download) · [Report a vulnerability privately](https://github.com/j-qayyum/screentuck/security/advisories/new)
+
+### Download the ZIP
+
 The universal ZIP runs on macOS 13 or later, on Apple silicon and Intel. Quit any earlier copy, unzip the download, move ScreenTuck to your personal Applications folder (`~/Applications`) and open it. Look for the viewfinder icon in the menu bar. Reopening the running app opens Settings.
 
-This build is ad hoc-signed and lacks Apple notarization. macOS may block it. See the [release notes and ZIP checksum](https://github.com/j-qayyum/screentuck/releases/tag/v1.0.4) or [build from source](#run-locally).
+This build is ad hoc-signed and lacks Apple notarization. macOS may block it. See the [release notes and ZIP checksum](https://github.com/j-qayyum/screentuck/releases/tag/v1.0.5) or [build from source](#run-locally).
+
+To check the download, save [SHA256SUMS.txt](https://github.com/j-qayyum/screentuck/releases/download/v1.0.5/SHA256SUMS.txt) in the same folder as the ZIP. Run `shasum -a 256 -c SHA256SUMS.txt` there. The expected result is `ScreenTuck-1.0.5-macOS.zip: OK`.
 
 ## How to use ScreenTuck
 
@@ -32,7 +40,7 @@ This build is ad hoc-signed and lacks Apple notarization. macOS may block it. Se
 5. **Check again after changes.** The boxes stay in place when you scroll, switch tabs or move a window. Pause sharing before making changes, reposition the boxes and check the preview again.
 6. **Stop sharing or recording first.** Click **×** to remove one box or choose **Clear All Blur Boxes** from the menu bar.
 
-## Settings in 1.0.4
+## Settings
 
 <img src="docs/images/settings.png" width="448" alt="ScreenTuck Settings with the default keyboard shortcut, ten-box limit, grey color and Box opacity set to 100%.">
 

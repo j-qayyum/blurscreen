@@ -8,8 +8,8 @@ app.finishLaunching()
 func check(_ panel: BlurPanel, _ percent: CGFloat) {
     let root = panel.contentView!
     let background = root.subviews[0]
-    let blur = background.subviews[0] as! NSVisualEffectView
-    let tint = background.subviews[1]
+    let effects = background.subviews.compactMap { $0 as? NSVisualEffectView }
+    let tint = background.subviews.last!
     let controls = root.subviews[1]
     func require(_ condition: Bool, _ message: String) {
         if !condition {
@@ -19,11 +19,15 @@ func check(_ panel: BlurPanel, _ percent: CGFloat) {
     }
     require(abs(tint.alphaValue - (1 - percent / 100)) < 0.0001,
             "tint opacity is \(tint.alphaValue)")
-    require(panel.alphaValue == 1 && background.alphaValue == 1 && blur.alphaValue == 1,
+    require(panel.alphaValue == 1 && background.alphaValue == 1,
             "the blur must never fade with the tint")
-    require(blur.isHidden == (percent == 0) && blur.state == .active && blur.blendingMode == .behindWindow,
-            "unexpected backdrop state")
-    require(tint.layer?.backgroundColor?.alpha == 1 && tint.frame == root.bounds && blur.frame == root.bounds,
+    require(effects.count == (percent == 0 ? 0 : 1), "unexpected blur allocation")
+    if let blur = effects.first {
+        require(blur.alphaValue == 1 && blur.state == .active && blur.blendingMode == .behindWindow,
+                "unexpected backdrop state")
+        require(blur.frame == root.bounds, "blur must cover the whole box")
+    }
+    require(tint.layer?.backgroundColor?.alpha == 1 && tint.frame == root.bounds,
             "tint and blur must cover the whole box")
     require(controls.alphaValue == 1 && controls.subviews[0].alphaValue == 1, "controls faded")
 }

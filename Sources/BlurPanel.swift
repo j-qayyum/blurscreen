@@ -11,7 +11,7 @@ private enum PatchControlStyle {
 final class BlurPanel: NSPanel {
     private static let minimum = NSSize(width: 120, height: 80)
     private let patchBackground = NSView()
-    private let backdrop = NSVisualEffectView()
+    private var backdrop: NSVisualEffectView?
     private let tintView = NSView()
     private let surface = PatchSurface(frame: .zero)
     private let closeButton = NSButton(
@@ -49,13 +49,6 @@ final class BlurPanel: NSPanel {
         patchBackground.autoresizingMask = [.width, .height]
         root.addSubview(patchBackground)
 
-        backdrop.frame = patchBackground.bounds
-        backdrop.autoresizingMask = [.width, .height]
-        backdrop.blendingMode = .behindWindow
-        backdrop.material = .hudWindow
-        backdrop.state = .active
-        patchBackground.addSubview(backdrop)
-
         tintView.frame = patchBackground.bounds
         tintView.autoresizingMask = [.width, .height]
         tintView.wantsLayer = true
@@ -88,9 +81,24 @@ final class BlurPanel: NSPanel {
     }
 
     func setTransparency(_ percentage: Double) {
-        // Fading the container would mix sharp desktop content into the blur.
+        // Solid boxes need no visual-effect view or behind-window sampling.
+        if percentage == 0 {
+            tintView.alphaValue = 1
+            backdrop?.removeFromSuperview()
+            backdrop = nil
+            return
+        }
+        if backdrop == nil {
+            let effect = NSVisualEffectView(frame: patchBackground.bounds)
+            effect.autoresizingMask = [.width, .height]
+            effect.blendingMode = .behindWindow
+            effect.material = .hudWindow
+            effect.state = .active
+            patchBackground.addSubview(effect, positioned: .below, relativeTo: tintView)
+            backdrop = effect
+        }
+        // Only fade the tint so the underlying blur stays at full strength.
         tintView.alphaValue = 1 - percentage / 100
-        backdrop.isHidden = percentage == 0
     }
 
     func setTint(_ tint: NSColor) {

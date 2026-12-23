@@ -19,13 +19,15 @@ staged_contents="$stage/app/Contents"
 
 sources=("$root"/Sources/*.swift)
 for architecture in arm64 x86_64; do
-    xcrun swiftc -O -whole-module-optimization -swift-version 5 \
+    xcrun swiftc -Osize -Xlinker -dead_strip -whole-module-optimization -swift-version 5 \
         -module-cache-path "$work/module-cache" \
         -target "$architecture-apple-macosx$minimum_version" \
         -o "$stage/ScreenTuck-$architecture" "${sources[@]}"
 done
 xcrun lipo -create "$stage/ScreenTuck-arm64" "$stage/ScreenTuck-x86_64" \
     -output "$staged_contents/MacOS/ScreenTuck"
+
+xcrun strip -x "$staged_contents/MacOS/ScreenTuck"
 
 cp "$root/Resources/ScreenTuck.icns" "$staged_contents/Resources/"
 cp "$root/Resources/PrivacyInfo.xcprivacy" "$staged_contents/Resources/"
