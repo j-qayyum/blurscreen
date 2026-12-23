@@ -3,7 +3,7 @@ import SwiftUI
 final class Settings: ObservableObject {
     static let maximum = 10
     static let transparencyRange = 0.0...75.0
-    private static let defaultTint = NSColor(srgbRed: 0.10, green: 0.37, blue: 0.82, alpha: 1)
+    private static let defaultTint = NSColor(srgbRed: 0.40, green: 0.40, blue: 0.40, alpha: 1)
 
     @Published private(set) var limit: Int
     @Published private(set) var transparency: Double

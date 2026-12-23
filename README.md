@@ -14,7 +14,7 @@ The same ZIP works on Apple silicon and Intel. Unzip the download and move the a
 - Drag anywhere inside a blur box to move it. Drag the lower-right grip to resize it. Click **×** to remove it.
 - Choose **Clear All Blur Boxes** to remove every box.
 - Open **Settings** to record a shortcut or set the maximum from 1 to 10. The default is 10. Lowering the limit closes the newest boxes first.
-- Use **Blur box color** and **Transparency** in Settings to change the look of open and new boxes. The default is a solid blue box at 0% transparency. Transparency ranges from 0% to 75%.
+- Use **Blur box color** and **Transparency** in Settings to change the look of open and new boxes. The default is a solid grey box at 0% transparency. Transparency ranges from 0% to 75%.
 
 ## Screenshots
 
