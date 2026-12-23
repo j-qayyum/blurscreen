@@ -2,11 +2,14 @@ import SwiftUI
 
 final class Settings: ObservableObject {
     static let maximum = 10
-    static let transparencyRange = 0.0...75.0
+    static let opacitySteps: [Double] = [5, 15, 25, 35, 45, 55, 65, 75, 85, 95, 100]
     private static let defaultTint = NSColor(srgbRed: 0.40, green: 0.40, blue: 0.40, alpha: 1)
 
     @Published private(set) var limit: Int
-    @Published private(set) var transparency: Double
+    @Published private(set) var opacityIndex: Int
+    // Preserve the original preference for upgrades while presenting opacity in Settings.
+    var boxOpacity: Double { Self.opacitySteps[opacityIndex] }
+    var transparency: Double { 100 - boxOpacity }
     @Published private(set) var tint: NSColor
     @Published private(set) var shortcut: Shortcut
     @Published var recording = false
@@ -16,8 +19,8 @@ final class Settings: ObservableObject {
     init() {
         let savedLimit = defaults.object(forKey: "patchLimit") as? Int ?? Self.maximum
         limit = min(max(savedLimit, 1), Self.maximum)
-        let savedTransparency = defaults.object(forKey: "patchTransparency") as? Double ?? Self.transparencyRange.lowerBound
-        transparency = Self.clampTransparency(savedTransparency)
+        let savedTransparency = defaults.object(forKey: "patchTransparency") as? Double ?? 0
+        opacityIndex = Self.indexForTransparency(savedTransparency)
         if let channels = defaults.array(forKey: "patchTint") as? [Double],
            channels.count == 3, channels.allSatisfy({ (0...1).contains($0) }) {
             tint = NSColor(srgbRed: channels[0], green: channels[1], blue: channels[2], alpha: 1)
@@ -35,12 +38,13 @@ final class Settings: ObservableObject {
     }
 
     func saveTransparency(_ value: Double) {
-        transparency = Self.clampTransparency(value)
+        opacityIndex = Self.indexForTransparency(value)
         defaults.set(transparency, forKey: "patchTransparency")
     }
 
-    private static func clampTransparency(_ value: Double) -> Double {
-        min(max(value, transparencyRange.lowerBound), transparencyRange.upperBound)
+    private static func indexForTransparency(_ value: Double) -> Int {
+        // Round older saved values toward more coverage.
+        opacitySteps.firstIndex { $0 >= 100 - value } ?? (opacitySteps.count - 1)
     }
 
     func saveTint(_ value: NSColor) {
@@ -140,18 +144,25 @@ struct SettingsView: View {
 
                 HStack {
                     Slider(
-                        value: Binding(get: { settings.transparency }, set: setTransparency),
-                        in: Settings.transparencyRange,
-                        step: 5
+                        value: Binding(
+                            get: { Double(settings.opacityIndex) },
+                            set: { setTransparency(100 - Settings.opacitySteps[Int($0.rounded())]) }
+                        ),
+                        in: 0...Double(Settings.opacitySteps.count - 1),
+                        step: 1
                     ) {
-                        Text("Transparency").fontWeight(.medium)
+                        Text("Box opacity").fontWeight(.medium)
                     }
-                    .accessibilityValue(Text(settings.transparency / 100, format: .percent))
-                    Text(settings.transparency / 100, format: .percent)
+                    .accessibilityValue(Text(settings.boxOpacity / 100, format: .percent))
+                    Text(settings.boxOpacity / 100, format: .percent)
                         .monospacedDigit()
-                        .frame(minWidth: 36, alignment: .trailing)
+                        .frame(minWidth: 44, alignment: .trailing)
                         .accessibilityHidden(true)
                 }
+                Text("Use 100% for solid coverage. Lower values reveal more of the blurred background.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Divider()

@@ -10,6 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var clearItem: NSMenuItem!
     private var countItem: NSMenuItem!
     private var settingsWindow: NSWindow?
+    private var licenseWindow: NSWindow?
     private var recorder: Any?
     private lazy var globalShortcut = GlobalShortcut { [weak self] in self?.addPatch() }
 
@@ -56,6 +57,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         clearItem.target = self
         menu.addItem(.separator())
         menu.addItem(withTitle: "Settings…", action: #selector(showSettings), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: "License…", action: #selector(showLicense), keyEquivalent: "").target = self
         if let value = Bundle.main.object(forInfoDictionaryKey: "ScreenTuckSupportURL") as? String,
            let url = URL(string: value), url.scheme?.lowercased() == "https",
            url.host?.isEmpty == false {
@@ -67,6 +69,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             .target = NSApp
         menu.autoenablesItems = false
         statusItem.menu = menu
+    }
+
+    @objc private func showLicense() {
+        if licenseWindow == nil {
+            guard let url = Bundle.main.url(forResource: "LICENSE", withExtension: nil),
+                  let license = try? String(contentsOf: url, encoding: .utf8) else {
+                let alert = NSAlert()
+                alert.messageText = "Couldn’t load the ScreenTuck license."
+                alert.runModal()
+                return
+            }
+            let view = ScrollView {
+                Text(verbatim: license.replacingOccurrences(of: "(?<!\\n)\\n(?!\\n)", with: " ", options: .regularExpression))
+                    .textSelection(.enabled)
+                    .lineSpacing(3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(24)
+            }
+            .frame(minWidth: 380, idealWidth: 540, minHeight: 260, idealHeight: 480)
+            let window = NSWindow(contentViewController: NSHostingController(rootView: view))
+            window.title = "ScreenTuck — MIT License"
+            window.styleMask = [.titled, .closable, .resizable]
+            window.level = .floating
+            window.isReleasedWhenClosed = false
+            window.center()
+            licenseWindow = window
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        licenseWindow?.makeKeyAndOrderFront(nil)
     }
 
     @objc private func openSupportPage(_ sender: NSMenuItem) {

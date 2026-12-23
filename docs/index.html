@@ -22,25 +22,58 @@ aside{padding:18px 22px;background:#e6edfc;border-radius:14px;font-size:15px}
 article{padding:48px 0}ol{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;gap:28px}li{border-top:2px solid #adc6f3;padding:16px 0}li p{font-size:16px}
 kbd{font:inherit;white-space:nowrap}footer{border-top:1px solid #cedaf0}
 @media(max-width:850px){section,ol{grid-template-columns:1fr;gap:28px}section{padding:30px 0}ol{gap:4px}header{padding:16px 0}.brand{font-size:18px}.links{gap:12px}article{padding:32px 0}h1{max-width:16ch}}
+html{scroll-padding-top:20px}video{aspect-ratio:16/9;object-fit:contain}
+article{padding:clamp(32px,5vw,64px) 0}article+article,.settings{border-top:1px solid #cedaf0}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;margin-top:24px}
+.examples p{margin-top:3px}.settings{padding:40px 0;grid-template-columns:1fr 1fr}
+.settings img{display:block;width:min(100%,448px);height:auto;margin:auto;border-radius:16px;box-shadow:0 8px 30px #0b1a3318}
+.settings h2,article h2{line-height:1.17;text-wrap:balance}
+#privacy{margin-bottom:32px;padding:clamp(22px,4vw,42px);border-radius:18px;background:#0b1a33;color:white}
+#privacy p{color:#e2ebfc;max-width:85ch}#privacy a{color:#80efd1}
+@media(max-width:850px){.settings,.examples{grid-template-columns:1fr}.settings img{margin:0}header{gap:10px}nav.links{font-size:14px}}
 </style>
 </head>
 <body>
 <main>
 <header><strong class="brand"><img src="images/icon.png" alt="" width="44" height="44">ScreenTuck</strong>
-<nav class="links"><a href="https://github.com/j-qayyum/screentuck">Source code</a><a href="https://ko-fi.com/jehanzebqayyum">Support me</a></nav></header>
+<nav class="links"><a href="#guide">How to use it</a><a href="#privacy">Privacy</a><a href="https://github.com/j-qayyum/screentuck">Source code</a><a href="https://ko-fi.com/jehanzebqayyum">Support me</a></nav></header>
 <section>
 <div><h1>Share your screen. Hide the account number.</h1>
 <p>Cover names, messages or account details with a solid grey box before your next meeting. ScreenTuck lives in your Mac menu bar.</p>
-<a class="cta" href="https://github.com/j-qayyum/screentuck/releases/download/v1.0.3/ScreenTuck-1.0.3-macOS.zip">Download for Mac ↓</a>
-<small>Free · v1.0.3 · macOS 13+ · Apple silicon and Intel</small></div>
-<figure><video controls playsinline muted preload="none" poster="images/meeting-example.png" src="demo.mp4" aria-label="Silent demo of adding, moving and resizing a solid box over a fictional account number"></video>
-<figcaption>Watch the 15-second demo with sample data.</figcaption></figure>
+<a class="cta" href="https://github.com/j-qayyum/screentuck/releases/download/v1.0.4/ScreenTuck-1.0.4-macOS.zip">Download for Mac ↓</a>
+<small>Free · v1.0.4 · macOS 13+ · Apple silicon and Intel</small></div>
+<figure id="demo"><video controls playsinline muted preload="none" poster="images/meeting-example.png?v=1.0.4" src="demo.mp4?v=1.0.4" aria-label="Silent walkthrough of placing and resizing a box, setting opacity and checking the share preview"></video>
+<figcaption>Watch the 25-second walkthrough with fictional data. <a href="#guide">Read the steps</a></figcaption></figure>
 </section>
-<aside><strong>Before installing</strong> &nbsp; This ZIP contains an ad hoc-signed app without Apple notarization. macOS may block it. Review the <a href="https://github.com/j-qayyum/screentuck/releases/tag/v1.0.3">release notes</a> or <a href="https://github.com/j-qayyum/screentuck#run-locally">build from source</a>.</aside>
-<article><h2>Before you present</h2>
-<ol><li><h3>1. Add a box</h3><p>Open ScreenTuck and press <kbd>⌃ ⌥ ⇧ B</kbd> (Control, Option, Shift and B). Press again to cover another area.</p></li>
-<li><h3>2. Drag and resize</h3><p>Drag anywhere inside the box to move it. Pull the lower-right corner to resize. Keep transparency at 0% for solid coverage.</p></li>
-<li><h3>3. Check the preview</h3><p>Share your full desktop. A single-window share may omit the boxes. They stay in place when content scrolls, so check again after moving anything.</p></li></ol>
-<p>Click × to remove a box or choose <strong>Clear All Blur Boxes</strong> from the menu bar. <a href="images/settings.png">See settings</a></p></article>
+<aside><strong>Before installing</strong> &nbsp; This ZIP contains an ad hoc-signed app without Apple notarization. macOS may block it. Review the <a href="https://github.com/j-qayyum/screentuck/releases/tag/v1.0.4">release notes</a> or <a href="https://github.com/j-qayyum/screentuck#run-locally">build from source</a>.</aside>
+<article id="examples">
+<h2>What can you leave out of view?</h2>
+<p>A private field can sit right next to the one you need to explain. ScreenTuck lets you cover that field while you move between apps on a shared desktop.</p>
+<div class="examples">
+<div><h3>Customer support</h3><p>Walk through a delivery update while covering the customer’s address and phone number.</p></div>
+<div><h3>Finance reviews</h3><p>Show a payment status while keeping the account number and unrelated transactions out of view.</p></div>
+<div><h3>Training recordings</h3><p>Demonstrate a workflow with sample records. Cover the signed-in user’s email and profile picture.</p></div>
+<div><h3>Internal demos</h3><p>Show a dashboard while covering client names or notes in a fixed sidebar.</p></div>
+</div></article>
+<article id="guide"><h2>How to use ScreenTuck</h2>
+<p>Unzip the download, move ScreenTuck to Applications and open it. Look for the viewfinder icon in your Mac menu bar.</p>
+<ol>
+<li><h3>1. Add a box before sharing</h3><p>Move the pointer to the display you plan to share. Press <kbd>⌃ ⌥ ⇧ B</kbd> (Control + Option + Shift + B) or choose <strong>New Blur Box</strong>. Repeat to cover another area.</p></li>
+<li><h3>2. Drag and resize</h3><p>Drag inside the box to move it. Pull the lower-right corner to cover the whole field with space around its edges. Set <strong>Box opacity</strong> to <strong>100%</strong> for solid coverage.</p></li>
+<li><h3>3. Check what viewers see</h3><p>Test the full-desktop preview with sample data. Sharing one window may omit the boxes. They stay fixed when you scroll or move a window, so pause sharing and check again after changes.</p></li>
+</ol>
+<p><strong>Stop sharing or recording first.</strong> Click × to remove one box or choose <strong>Clear All Blur Boxes</strong> from the menu bar.</p></article>
+<section class="settings">
+<div><h2>Choose how much to cover</h2>
+<p>In version 1.0.4, <strong>Box opacity</strong> replaces Transparency. New installations start at 100%. The slider runs from 5% to 95% in ten-point steps, then 100%. Lower values show more of the blurred background.</p>
+<p>Upgrading from 5% transparency? Your new setting is 95% opacity. Older values between steps round up for more coverage.</p>
+<p>Open <strong>Settings</strong> to change the shortcut, choose a color or set a limit of 1 to 10 boxes. Color and opacity apply to all boxes. Reducing the limit closes the newest boxes first.</p>
+<p>Choose <strong>License…</strong> from the menu bar to read the MIT license offline.</p></div>
+<a href="images/settings.png"><img loading="lazy" src="images/settings.png?v=1.0.4" width="448" height="470" alt="ScreenTuck settings with Box opacity at 100%, grey selected and a limit of ten boxes."></a>
+</section>
+<article id="privacy"><h2>Privacy and compliance</h2>
+<p>Show only what your audience needs. This is one way to practise <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">data minimisation</a>. Use sample data where possible, close unrelated windows and silence notifications.</p>
+<p>ScreenTuck covers screen positions. It cannot identify sensitive content, redact files, control who has access or guarantee compliance. Follow your organisation’s sharing and recording rules. Check the finished recording before distributing it.</p>
+<p>The app works locally without screen capture or Accessibility permission. The optional Support Me link opens Ko-fi in your browser.</p></article>
 <footer><span>ScreenTuck by Jehanzeb Qayyum · MIT license</span><a href="https://github.com/j-qayyum/screentuck/issues">Report an issue or suggest a feature</a></footer>
 </main></body></html>

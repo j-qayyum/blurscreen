@@ -1,48 +1,75 @@
 # ScreenTuck
 
-Cover private details before sharing your Mac desktop. ScreenTuck is a free, open-source menu bar app by Jehanzeb Qayyum for macOS 13 and later.
+Show a customer’s order status without showing their address. ScreenTuck is a free, open-source Mac menu bar app that lets you cover parts of your desktop before a meeting, demo or recording.
 
-[Watch the 15-second demo](https://j-qayyum.github.io/screentuck/) · [Download for Mac](https://github.com/j-qayyum/screentuck/releases/latest) · [Support me on Ko-fi](https://ko-fi.com/jehanzebqayyum)
+[Download ScreenTuck 1.0.4 for Mac](https://github.com/j-qayyum/screentuck/releases/download/v1.0.4/ScreenTuck-1.0.4-macOS.zip) · [Watch the 25-second walkthrough](https://j-qayyum.github.io/screentuck/#demo) · [Support me on Ko-fi](https://ko-fi.com/jehanzebqayyum)
 
-Before sharing your full screen in a meeting, place a solid blur box over customer names, account numbers, or chat previews you want to keep private. Check the meeting app’s share preview before presenting. Sharing an individual app window can omit desktop overlays. Boxes stay in place when you scroll or move a window, so check the preview again after moving content.
+<img src="docs/images/meeting-example.png" width="720" alt="A solid grey box covers a fictional account number while the reporting period, customer and status remain visible.">
 
-## Install and use ScreenTuck
+## When to use it
 
-The same ZIP works on Apple silicon and Intel. Unzip the download and move the app to your personal Applications folder (`~/Applications`). The build is ad hoc-signed, so macOS may block it because it lacks Apple notarization.
+| Scenario | What to show | What to cover |
+| --- | --- | --- |
+| Customer support call | A delivery update | The customer’s phone number and home address |
+| Finance review | A payment status or monthly total | Account numbers and individual transactions |
+| Training recording | The steps in a workflow | Names, email addresses and profile pictures |
+| Internal product demo | A dashboard or feature | Client names and private notes in a sidebar |
 
-- Press **⌃⌥⇧B** or choose **New Blur Box** from the menu bar. Each press adds a blur box on the display under the pointer.
-- Drag anywhere inside a blur box to move it. Drag the lower-right grip to resize it. Click **×** to remove it.
-- Choose **Clear All Blur Boxes** to remove every box.
-- Open **Settings** to record a shortcut or set the maximum from 1 to 10. The default is 10. Lowering the limit closes the newest boxes first.
-- Use **Blur box color** and **Transparency** in Settings to change the look of open and new boxes. The default is a solid grey box at 0% transparency. Transparency ranges from 0% to 75%.
+If a sanitized copy or a demo account will work, use it first. ScreenTuck is useful when you need to show several apps on one desktop and a private field sits beside the information you need to explain.
 
-## Screenshots
+## Install or upgrade
 
-<img src="docs/images/meeting-example.png" width="720" alt="A solid ScreenTuck box hides the account number in a fictional quarterly review.">
+The universal ZIP runs on macOS 13 or later, on Apple silicon and Intel. Quit any earlier copy, unzip the download, move ScreenTuck to your personal Applications folder (`~/Applications`) and open it. Look for the viewfinder icon in the menu bar. Reopening the running app opens Settings.
 
-<img src="docs/images/settings.png" width="448" alt="ScreenTuck settings for the shortcut, maximum blur boxes, color, and transparency.">
+This build is ad hoc-signed and lacks Apple notarization. macOS may block it. See the [release notes and ZIP checksum](https://github.com/j-qayyum/screentuck/releases/tag/v1.0.4) or [build from source](#run-locally).
 
-Each translucent blur box uses an AppKit visual effect composited by macOS. The app registers a single global shortcut and needs no screen capture, Accessibility permission, network access, or background polling.
+## How to use ScreenTuck
+
+1. **Prepare the desktop before sharing.** Close unrelated windows, silence notifications and open the page you plan to show.
+2. **Add a box.** Move the pointer to the display you want to share. Press **⌃⌥⇧B** (Control + Option + Shift + B) or choose **New Blur Box** from the menu bar. Repeat for other areas.
+3. **Position it.** Drag inside the box to move it. Pull the lower-right grip to resize it. Cover the entire field with a little room around the edges.
+4. **Check the audience view.** Keep **Box opacity** at **100%** for sensitive details. Verify that the boxes appear in your meeting app’s full-desktop preview or a short test recording using sample data. Sharing an individual window can omit overlays.
+5. **Check again after changes.** The boxes stay in place when you scroll, switch tabs or move a window. Pause sharing before making changes, reposition the boxes and check the preview again.
+6. **Stop sharing or recording first.** Click **×** to remove one box or choose **Clear All Blur Boxes** from the menu bar.
+
+## Settings in 1.0.4
+
+<img src="docs/images/settings.png" width="448" alt="ScreenTuck Settings with the default keyboard shortcut, ten-box limit, grey color and Box opacity set to 100%.">
+
+- **Box opacity** replaces Transparency. A new installation starts at 100% for solid coverage. Lower values reveal more of the blurred background. The choices run from 5% to 95% in ten-point steps, plus 100%. Only the color fades, so the macOS blur stays at full strength underneath.
+- **Upgrading** preserves the old appearance where possible. For example, 5% transparency becomes 95% opacity. A value between steps rounds toward more coverage. Check your setting before sharing.
+- **Blur box color** and opacity apply to all open and new boxes. Grey is the default.
+- **New blur box shortcut** lets you record a different key combination. Choose **Reset** to restore the default.
+- **Maximum blur boxes** ranges from 1 to 10. The default is 10. Lowering the limit closes the newest boxes first.
+
+## Privacy and compliance
+
+ScreenTuck can help a presenter show only what the audience needs. This supports the practice of [data minimisation](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/). Follow your organisation’s rules about who may see the data and whether recording is permitted.
+
+**A box covers a screen position.** It does not detect personal data, redact the original file, restrict access or guarantee compliance. Anyone with the original document still has its contents. Review recordings before distributing them. Use a properly redacted copy when sending files.
+
+ScreenTuck uses a global shortcut and native macOS visual effects. It needs no screen capture or Accessibility permission and does no background polling. The optional **Support Me…** link opens Ko-fi in your browser.
 
 ## Run locally
 
-The included build script requires macOS and Apple Command Line Tools. It creates an optimized, universal, sandboxed app with a local ad hoc signature.
+The build script requires macOS and Apple Command Line Tools. It creates an optimized, universal, sandboxed app with a local ad hoc signature.
 
 ```sh
 ./Scripts/build-local.sh
 open ".build/ScreenTuck.app"
 ```
 
-The menu bar icon is a viewfinder. Reopening the running app opens Settings.
+To test opacity, resizing and control visibility in a macOS desktop session, run these commands after building.
 
-Set `ScreenTuckSupportURL` in `Resources/Info.plist` to an HTTPS address to show **Support Me…** in the menu bar menu.
+```sh
+swiftc Sources/BlurPanel.swift Sources/Settings.swift Sources/Shortcut.swift Tests/Transparency/main.swift -o .build/check-opacity
+.build/check-opacity
+```
 
-## Feedback
+Set `ScreenTuckSupportURL` in `Resources/Info.plist` to an HTTPS address to show **Support Me…** in the menu bar.
 
-If you try ScreenTuck, tell me what you use it for or what would make it easier to use. [Open an issue](https://github.com/j-qayyum/screentuck/issues)
+## Feedback and license
 
-If you’d like to support development, visit [my Ko-fi page](https://ko-fi.com/jehanzebqayyum).
+[Report a problem or suggest a feature](https://github.com/j-qayyum/screentuck/issues). Please use fictional data in any screenshots.
 
-## License
-
-ScreenTuck is available under the [MIT License](LICENSE).
+ScreenTuck is made by Jehanzeb Qayyum and distributed under the [MIT License](LICENSE). Choose **License…** in the menu bar to read it offline.

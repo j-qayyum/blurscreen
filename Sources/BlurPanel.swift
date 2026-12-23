@@ -88,9 +88,9 @@ final class BlurPanel: NSPanel {
     }
 
     func setTransparency(_ percentage: Double) {
-        patchBackground.alphaValue = 1 - percentage / 100
+        // Fading the container would mix sharp desktop content into the blur.
+        tintView.alphaValue = 1 - percentage / 100
         backdrop.isHidden = percentage == 0
-        tintView.alphaValue = percentage == 0 ? 1 : 0.72
     }
 
     func setTint(_ tint: NSColor) {

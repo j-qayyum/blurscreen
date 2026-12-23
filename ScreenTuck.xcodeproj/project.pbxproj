@@ -6,13 +6,13 @@
 	objects = {
 		B10000000000000000000001 = {isa = PBXProject; attributes = { LastUpgradeCheck = 2630; TargetAttributes = { B10000000000000000000002 = { SystemCapabilities = { com.apple.Sandbox = {enabled = 1; }; }; }; }; }; buildConfigurationList = B1000000000000000000000A; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = B10000000000000000000003; productRefGroup = B10000000000000000000006; projectDirPath = ""; projectRoot = ""; targets = (B10000000000000000000002, ); };
 		B10000000000000000000002 = {isa = PBXNativeTarget; buildConfigurationList = B1000000000000000000000B; buildPhases = (B10000000000000000000007, B10000000000000000000008, B10000000000000000000009, ); buildRules = (); dependencies = (); name = "ScreenTuck"; productName = "ScreenTuck"; productReference = B1000000000000000000000C; productType = "com.apple.product-type.application"; };
-		B10000000000000000000003 = {isa = PBXGroup; children = (B10000000000000000000004, B10000000000000000000005, B10000000000000000000006, ); sourceTree = "<group>"; };
+		B10000000000000000000003 = {isa = PBXGroup; children = (B10000000000000000000004, B10000000000000000000005, B10000000000000000000006, B10000000000000000000034, ); sourceTree = "<group>"; };
 		B10000000000000000000004 = {isa = PBXGroup; children = (B10000000000000000000014, B10000000000000000000015, B10000000000000000000016, B10000000000000000000017, ); path = Sources; sourceTree = "<group>"; };
 		B10000000000000000000005 = {isa = PBXGroup; children = (B1000000000000000000001E, B1000000000000000000001F, B10000000000000000000020, B10000000000000000000021, B10000000000000000000022, ); path = Resources; sourceTree = "<group>"; };
 		B10000000000000000000006 = {isa = PBXGroup; children = (B1000000000000000000000C, ); name = Products; sourceTree = "<group>"; };
 		B10000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000028, B10000000000000000000029, B1000000000000000000002A, B1000000000000000000002B, ); runOnlyForDeploymentPostprocessing = 0; };
 		B10000000000000000000008 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		B10000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000032, B10000000000000000000033, ); runOnlyForDeploymentPostprocessing = 0; };
+		B10000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000032, B10000000000000000000033, B10000000000000000000035, ); runOnlyForDeploymentPostprocessing = 0; };
 		B1000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (B1000000000000000000000D, B1000000000000000000000E, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		B1000000000000000000000B = {isa = XCConfigurationList; buildConfigurations = (B1000000000000000000000F, B10000000000000000000010, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		B1000000000000000000000C = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ScreenTuck.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -34,6 +34,8 @@
 		B1000000000000000000002A = {isa = PBXBuildFile; fileRef = B10000000000000000000016; };
 		B1000000000000000000002B = {isa = PBXBuildFile; fileRef = B10000000000000000000017; };
 		B10000000000000000000032 = {isa = PBXBuildFile; fileRef = B1000000000000000000001E; };
+		B10000000000000000000034 = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+		B10000000000000000000035 = {isa = PBXBuildFile; fileRef = B10000000000000000000034; };
 		B10000000000000000000033 = {isa = PBXBuildFile; fileRef = B1000000000000000000001F; };
 	};
 	rootObject = B10000000000000000000001;
