@@ -21,7 +21,6 @@ function showSection() {
   const target = document.getElementById(location.hash.slice(1));
   if (target === demo && dialog.showModal) {
     if (!dialog.open) dialog.showModal();
-    player.play().catch(() => {}); // Native controls remain available.
   } else {
     if (dialog.open) dialog.close();
     if (target instanceof HTMLDetailsElement) {
@@ -33,6 +32,12 @@ function showSection() {
 window.addEventListener('hashchange', showSection);
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
-  if (link && link.hash === location.hash) showSection();
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (link.hash === '#demo' && dialog.showModal) {
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    showSection();
+    player.play().catch(() => {}); // Native controls remain available.
+  } else if (link.hash === location.hash) showSection();
 });
 showSection();

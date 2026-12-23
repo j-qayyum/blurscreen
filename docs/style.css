@@ -59,7 +59,7 @@ footer{justify-content:space-between;flex-wrap:wrap}
 dialog{padding:0;border:none;background:transparent;width:min(92vw,1020px);max-height:96dvh;color:white}
 dialog::backdrop{background:rgb(13 14 18/.84)}
 body:has(dialog[open]){overflow:hidden}
-video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 108px);background:#071528;border-radius:20px}
+video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 108px);background:#fff;border-radius:20px}
 figcaption{text-align:center;margin-top:10px;font-size:14px}
 dialog figcaption{color:white}
 #demo button{margin:0 0 10px auto;width:40px;height:40px;border-radius:50%;background:white;color:#222;font:26px/1 system-ui;border:none;cursor:pointer}
