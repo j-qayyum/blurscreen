@@ -23,6 +23,16 @@ Version 1.0.5 is a **487 KB** download. At 100% opacity, ScreenTuck skips the bl
 
 [Privacy policy](PRIVACY.md) · [Verify a download](SECURITY.md#check-a-download) · [Report a vulnerability privately](https://github.com/j-qayyum/screentuck/security/advisories/new)
 
+### Homebrew
+
+Choose either Homebrew or the ZIP to avoid duplicate installations. This [third-party tap](https://github.com/j-qayyum/homebrew-tap) is maintained by the app author and checks the same ZIP against a pinned SHA-256 digest. The same Apple notarization limitation applies to both methods.
+
+```sh
+brew install --cask j-qayyum/tap/screentuck
+```
+
+[Review the cask](https://github.com/j-qayyum/homebrew-tap/blob/main/Casks/screentuck.rb) before trusting it. Quit the app before updating with `brew update` followed by `brew upgrade --cask screentuck`. To remove the Homebrew copy, use `brew uninstall --cask screentuck`.
+
 ### Download the ZIP
 
 The universal ZIP runs on macOS 13 or later, on Apple silicon and Intel. Quit any earlier copy, unzip the download, move ScreenTuck to your personal Applications folder (`~/Applications`) and open it. Look for the viewfinder icon in the menu bar. Reopening the running app opens Settings.

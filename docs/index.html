@@ -43,11 +43,16 @@ article{padding:clamp(32px,5vw,64px) 0}article+article,.settings{border-top:1px 
 <div><h1>Share your screen. Hide the account number.</h1>
 <p>Cover names, messages or account details before you present. ScreenTuck runs in your Mac menu bar without screen capture, tracking or an account.</p>
 <a class="cta" href="https://github.com/j-qayyum/screentuck/releases/download/v1.0.5/ScreenTuck-1.0.5-macOS.zip">Download for Mac ↓</a>
-<small>Free · 487 KB · v1.0.5 · macOS 13+ · Apple silicon and Intel</small></div>
+<small>Free · 487 KB · v1.0.5 · macOS 13+ · Apple silicon and Intel</small>
+<p><a href="#homebrew">Install with Homebrew</a></p></div>
 <figure id="demo"><video controls playsinline muted preload="none" poster="images/meeting-example.png?v=1.0.5" src="demo.mp4?v=1.0.4" aria-label="Silent walkthrough of placing and resizing a box, setting opacity and checking the share preview"></video>
 <figcaption>Watch the 25-second walkthrough recorded with version 1.0.4 and fictional data. <a href="#guide">Read the steps</a></figcaption></figure>
 </section>
-<aside><strong>Before installing</strong> &nbsp; This ZIP contains an ad hoc-signed app without Apple notarization. macOS may block it. Review the <a href="https://github.com/j-qayyum/screentuck/releases/tag/v1.0.5">release notes</a> or <a href="https://github.com/j-qayyum/screentuck#run-locally">build from source</a>.</aside>
+<aside><strong>Before installing</strong> &nbsp; Unzip the download and move ScreenTuck to Applications. The ZIP contains an ad hoc-signed app without Apple notarization. macOS may block it. Review the <a href="https://github.com/j-qayyum/screentuck/releases/tag/v1.0.5">release notes</a> or <a href="https://github.com/j-qayyum/screentuck#run-locally">build from source</a>.</aside>
+<details id="homebrew" open><summary>Install with Homebrew</summary>
+<p>Prefer Terminal? Use the developer’s <a href="https://github.com/j-qayyum/homebrew-tap/blob/main/Casks/screentuck.rb">third-party cask</a> instead of downloading the ZIP manually. Homebrew checks the same ZIP against a pinned checksum. The macOS warning above still applies.</p>
+<pre><code>brew install --cask j-qayyum/tap/screentuck</code></pre>
+<p>Use one installation method to avoid duplicate copies. <a href="https://github.com/j-qayyum/homebrew-tap#update-or-remove">Update or uninstall</a></p></details>
 <details id="verify"><summary>Verify the download and review app permissions</summary>
 <p>Save <a href="https://github.com/j-qayyum/screentuck/releases/download/v1.0.5/SHA256SUMS.txt" download>SHA256SUMS.txt</a> with the ZIP. In Terminal, run this from that folder before you open the app.</p>
 <pre><code>shasum -a 256 -c SHA256SUMS.txt</code></pre>
@@ -63,7 +68,7 @@ article{padding:clamp(32px,5vw,64px) 0}article+article,.settings{border-top:1px 
 <div><h3>Internal demos</h3><p>Show a dashboard while covering client names or notes in a fixed sidebar.</p></div>
 </div></article>
 <article id="guide"><h2>How to use ScreenTuck</h2>
-<p>Unzip the download, move ScreenTuck to Applications and open it. Look for the viewfinder icon in your Mac menu bar.</p>
+<p>After installing, open ScreenTuck from Applications. Look for the viewfinder icon in your Mac menu bar.</p>
 <ol>
 <li><h3>1. Add a box before sharing</h3><p>Move the pointer to the display you plan to share. Press <kbd>⌃ ⌥ ⇧ B</kbd> (Control + Option + Shift + B) or choose <strong>New Blur Box</strong>. Repeat to cover another area.</p></li>
 <li><h3>2. Drag and resize</h3><p>Drag inside the box to move it. Pull the lower-right corner to cover the whole field with space around its edges. Set <strong>Box opacity</strong> to <strong>100%</strong> for solid coverage.</p></li>
