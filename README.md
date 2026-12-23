@@ -2,7 +2,7 @@
 
 Show a customer’s order status without showing their address. ScreenTuck is a free, open-source Mac menu bar app that lets you cover parts of your desktop before a meeting, demo or recording.
 
-[Download ScreenTuck 1.0.5 for Mac](https://github.com/j-qayyum/screentuck/releases/download/v1.0.5/ScreenTuck-1.0.5-macOS.zip) · [Watch the 25-second walkthrough](https://j-qayyum.github.io/screentuck/#demo) · [Support me on Ko-fi](https://ko-fi.com/jehanzebqayyum)
+[Download ScreenTuck 1.0.5 for Mac](https://github.com/j-qayyum/screentuck/releases/download/v1.0.5/ScreenTuck-1.0.5-macOS.zip) · [Watch the 30-second walkthrough](https://j-qayyum.github.io/screentuck/#demo) · [Support me on Ko-fi](https://ko-fi.com/jehanzebqayyum)
 
 <img src="docs/images/meeting-example.png" width="720" alt="A solid grey box covers a fictional account number while the reporting period, customer and status remain visible.">
 
@@ -42,6 +42,10 @@ This build is ad hoc-signed and lacks Apple notarization. macOS may block it. Se
 To check the download, save [SHA256SUMS.txt](https://github.com/j-qayyum/screentuck/releases/download/v1.0.5/SHA256SUMS.txt) in the same folder as the ZIP. Run `shasum -a 256 -c SHA256SUMS.txt` there. The expected result is `ScreenTuck-1.0.5-macOS.zip: OK`.
 
 ## How to use ScreenTuck
+
+Look for the **four white corners** in the Mac menu bar. Click that icon and choose **New Blur Box**. The menu below shows a custom shortcut. The default is **⌃⌥⇧B**.
+
+<img src="docs/images/menu-bar.png" width="285" alt="ScreenTuck’s viewfinder icon to the left of the lock, with New Blur Box highlighted in the open menu.">
 
 1. **Prepare the desktop before sharing.** Close unrelated windows, silence notifications and open the page you plan to show.
 2. **Add a box.** Move the pointer to the display you want to share. Press **⌃⌥⇧B** (Control + Option + Shift + B) or choose **New Blur Box** from the menu bar. Repeat for other areas.
