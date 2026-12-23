@@ -1,10 +1,14 @@
 # BlurScreen
 
-BlurScreen is an open-source macOS 13+ menu bar utility by Jehanzeb Qayyum for placing movable blur overlays anywhere on your desktop.
+Cover private details before sharing your Mac desktop. BlurScreen is a free, open-source menu bar app by Jehanzeb Qayyum for macOS 13 and later.
 
-Before sharing your full screen in a meeting, place a solid blur box over customer names, account numbers, or chat previews you want to keep private. Check the meeting app’s share preview before presenting. Sharing an individual app window can omit desktop overlays.
+[Watch the 15-second demo](https://j-qayyum.github.io/blurscreen/) · [Download for Mac](https://github.com/j-qayyum/blurscreen/releases/latest) · [Support me on Ko-fi](https://ko-fi.com/jehanzebqayyum)
 
-[Download BlurScreen](https://github.com/j-qayyum/blurscreen/releases/latest) for Apple silicon or Intel. Unzip the download and move the app to your personal Applications folder (`~/Applications`). The build is ad hoc-signed, so macOS may block it because it lacks Apple notarization.
+Before sharing your full screen in a meeting, place a solid blur box over customer names, account numbers, or chat previews you want to keep private. Check the meeting app’s share preview before presenting. Sharing an individual app window can omit desktop overlays. Boxes stay in place when you scroll or move a window, so check the preview again after moving content.
+
+## Install and use BlurScreen
+
+The same ZIP works on Apple silicon and Intel. Unzip the download and move the app to your personal Applications folder (`~/Applications`). The build is ad hoc-signed, so macOS may block it because it lacks Apple notarization.
 
 - Press **⌃⌥⇧B** or choose **New Blur Box** from the menu bar. Each press adds a blur box on the display under the pointer.
 - Drag anywhere inside a blur box to move it. Drag the lower-right grip to resize it. Click **×** to remove it.

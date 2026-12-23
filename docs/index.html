@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlurScreen by Jehanzeb Qayyum · Cover private details on Mac</title>
+<meta name="description" content="Free, open-source macOS menu bar app. Place solid boxes over account numbers, names and messages before sharing your desktop.">
+<meta property="og:image" content="https://j-qayyum.github.io/blurscreen/images/meeting-example.png">
+<link rel="icon" href="images/icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fe;color:#0b1a33;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1160px,90%);margin:auto}header,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:24px 0;font-size:15px}.brand{font-size:21px;letter-spacing:-.6px;gap:8px}
+a{color:#174da8;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #bf5300;outline-offset:4px}
+section{display:grid;grid-template-columns: .91fr 1.2fr;align-items:center;gap:5%;padding:6vw 0 4vw}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(42px,4.6vw,66px);line-height:1.04;letter-spacing:-.055em;text-wrap:balance}
+h2{letter-spacing:-1px;font-size:30px}h3{font-size:18px}p,figcaption{color:#425573;margin-top:12px}
+.cta{display:inline-block;font-weight:650;background:#195cd1;color:white;padding:14px 24px;border-radius:12px;text-decoration:none;margin:24px 0 10px}
+.cta:hover{background:#11469e}video{width:100%;display:block;border-radius:18px;box-shadow:0 16px 40px #193a7225;background:#0b1a33}
+figcaption,small{font-size:14px;display:block}figcaption{text-align:center}
+aside{padding:18px 22px;background:#e6edfc;border-radius:14px;font-size:15px}
+article{padding:48px 0}ol{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;gap:28px}li{border-top:2px solid #adc6f3;padding:16px 0}li p{font-size:16px}
+kbd{font:inherit;white-space:nowrap}footer{border-top:1px solid #cedaf0}
+@media(max-width:850px){section,ol{grid-template-columns:1fr;gap:28px}section{padding:30px 0}ol{gap:4px}header{padding:16px 0}.brand{font-size:18px}.links{gap:12px}article{padding:32px 0}h1{max-width:16ch}}
+</style>
+</head>
+<body>
+<main>
+<header><strong class="brand"><img src="images/icon.png" alt="" width="44" height="44">BlurScreen</strong>
+<nav class="links"><a href="https://github.com/j-qayyum/blurscreen">Source code</a><a href="https://ko-fi.com/jehanzebqayyum">Support me</a></nav></header>
+<section>
+<div><h1>Share your screen. Hide the account number.</h1>
+<p>Cover names, messages or account details with a solid box before your next meeting. BlurScreen lives in your Mac menu bar.</p>
+<a class="cta" href="https://github.com/j-qayyum/blurscreen/releases/download/v1.0.1/BlurScreen-1.0.1-macOS.zip">Download for Mac ↓</a>
+<small>Free · v1.0.1 · macOS 13+ · Apple silicon and Intel</small></div>
+<figure><video controls playsinline muted preload="none" poster="images/meeting-example.png" src="demo.mp4" aria-label="Silent demo of adding, moving and resizing a solid box over a fictional account number"></video>
+<figcaption>Watch the 15-second demo with sample data.</figcaption></figure>
+</section>
+<aside><strong>Before installing</strong> &nbsp; This ZIP contains an ad hoc-signed app without Apple notarization. macOS may block it. Review the <a href="https://github.com/j-qayyum/blurscreen/releases/tag/v1.0.1">release notes</a> or <a href="https://github.com/j-qayyum/blurscreen#run-locally">build from source</a>.</aside>
+<article><h2>Before you present</h2>
+<ol><li><h3>1. Add a box</h3><p>Open BlurScreen and press <kbd>⌃ ⌥ ⇧ B</kbd> (Control, Option, Shift and B). Press again to cover another area.</p></li>
+<li><h3>2. Drag and resize</h3><p>Drag anywhere inside the box to move it. Pull the lower-right corner to resize. Keep transparency at 0% for solid coverage.</p></li>
+<li><h3>3. Check the preview</h3><p>Share your full desktop. A single-window share may omit the boxes. They stay in place when content scrolls, so check again after moving anything.</p></li></ol>
+<p>Click × to remove a box or choose <strong>Clear All Blur Boxes</strong> from the menu bar. <a href="images/settings.png">See settings</a></p></article>
+<footer><span>BlurScreen by Jehanzeb Qayyum · MIT license</span><a href="https://github.com/j-qayyum/blurscreen/issues">Report an issue or suggest a feature</a></footer>
+</main></body></html>
