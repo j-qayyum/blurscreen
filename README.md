@@ -1,6 +1,6 @@
 # ScreenTuck
 
-ScreenTuck is a free, open-source Mac menu bar app that lets you blur or cover selected parts of your screen during full-desktop sharing and recording. Place movable, resizable boxes over names, messages or account numbers before a meeting or demo.
+ScreenTuck is a free, open-source Mac menu bar app that lets you blur or cover selected parts of your screen during full-desktop sharing and recording. Use movable, resizable privacy overlays to hide names, messages or account numbers before a meeting or demo.
 
 [Download ScreenTuck 1.0.5 for Mac](https://github.com/j-qayyum/screentuck/releases/download/v1.0.5/ScreenTuck-1.0.5-macOS.zip) · [ScreenTuck website](https://j-qayyum.github.io/screentuck/) · [Watch the 30-second walkthrough](https://j-qayyum.github.io/screentuck/#demo) · [Support me on Ko-fi](https://ko-fi.com/jehanzebqayyum)
 
